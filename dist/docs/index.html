@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071019">
+<meta name="description" content="Dafrion documentation: use cases, formatted Core commands, simulation, governed changes and prerequisites.">
+<title>Documentation — Dafrion</title>
+<link rel="icon" href="../assets/dafrion-mark.png" type="image/png"><link rel="stylesheet" href="../styles.css?v=docs-page"><link rel="stylesheet" href="docs.css">
+<script src="../site.js?v=team-page" defer></script><script src="docs.js" defer></script>
+</head><body class="docs-page"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Dafrion home"><img src="../assets/dafrion-mark.png" width="44" height="44" alt=""><span>dafrion<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu <span aria-hidden="true">☰</span></button>
+      <div class="nav-links" id="nav-links"><a href="../#platform">Platform</a>
+        <a href="../#outcomes">Use cases</a><a href="../#simulation">Simulation</a><a href="../#digital-thread">How it works</a><a href="../#industry-packs">Industry packs</a><a href="../#eurocom">EuroCom</a><a href="../team/">Team</a>
+        <a class="button button-small button-outline" href="./" aria-current="page">Explore the docs <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+<main id="main">
+<section class="wrap docs-hero" aria-labelledby="docs-title"><p class="eyebrow">Dafrion / Documentation</p><h1 id="docs-title">Understand the twin.<br><span>Build with context.</span></h1><p>Use cases, prerequisites and formatted Core examples in one place. Explore the scope of each workflow and follow its source evidence.</p><div class="docs-source"><span>Source checked 11 November 2026</span><a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/use-cases.md" target="_blank" rel="noopener noreferrer">View the source guide ↗</a></div></section>
+<div class="wrap docs-layout">
+<aside class="docs-toc"><nav aria-label="Documentation contents"><p>ON THIS PAGE</p><ol><li><a href="#start-core-locally">Start Core locally</a></li><li><a href="#authoritative-data">Data & file structure</a></li><li><a href="#turn-strategy-into-measurable-initiatives">01 / Plan</a></li><li><a href="#compare-forecast-scenarios">02 / Simulate</a></li><li><a href="#detect-problems-and-guide-corrective-action">03 / Respond</a></li><li><a href="#modernize-legacy-systems">04 / Modernize</a></li><li><a href="#improve-business-processes">05 / Improve</a></li><li><a href="#decision-support">Shared controls</a></li><li><a href="#common-prerequisites-and-limits">Prerequisites & limits</a></li></ol></nav></aside>
+<article class="docs-content" aria-label="Dafrion technical documentation">
+<section id="start-core-locally" aria-labelledby="start-title"><p class="eyebrow">Getting started</p><h2 id="start-title">Start Core locally</h2><p>The workspace declares Rust <strong>1.88</strong> as its minimum version and currently pins
+<strong>1.99.1</strong> in <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/rust-toolchain.toml" target="_blank" rel="noopener noreferrer">rust-toolchain.toml</a>. Use the existing toolchain and
+locked dependencies. Commands below run from the repository root and select the default
+EuroCom reference twin unless <code>--twin</code> is supplied.</p>
+<div class="code-example"><div class="code-toolbar"><span>Terminal / Bash</span><button class="copy-code" type="button" data-code="code-example-1" hidden="">Copy code</button></div><pre tabindex="0" aria-label="bash code example"><code id="code-example-1" class="hljs language-bash">cargo run --locked -p dafrion-cli -- metamodel coverage
+cargo run --locked -p dafrion-cli -- validate
+cargo run --locked -p dafrion-cli -- resource search <span class="hljs-string">"Customer Management"</span>
+cargo run --locked -p dafrion-server --bin dafrion-server -- --address 127.0.0.1:8080
+</code></pre></div><p>For a local MCP host, use the built <code>dafrion</code> executable with <code>mcp</code>, the repository
+working directory and an explicit twin where needed. See <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/mcp.md" target="_blank" rel="noopener noreferrer">MCP</a>.
+Only one writer should own a twin's state; do not start another writer alongside an
+existing Core instance. Startup can initialize persistent state.</p>
+<p>The default Telecom descriptor is <code>models/instances/eurocom/twin.json</code>, whose model
+declares DAF 7.0.0 Beta 6. The source-backed Field Sale Digital Thread retains its unresolved
+<code>Customer -&gt; Web Portal</code> connector rather than inventing a mapping. Other fixtures
+require explicit descriptors. Run reset/demo workflows only on disposable data using
+their guides: <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/demos/process-intelligence/canaretail-store-delivery/README.md" target="_blank" rel="noopener noreferrer">process intelligence</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/crm-modernization.md" target="_blank" rel="noopener noreferrer">modernization</a>, <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/southbound-connectivity.md" target="_blank" rel="noopener noreferrer">southbound feed</a>.</p>
+</section>
+<section id="authoritative-data" aria-labelledby="data-title"><h2 id="data-title">Data &amp; file structure</h2><div class="code-example"><div class="code-toolbar"><span>File structure</span><button class="copy-code" type="button" data-code="code-example-2" hidden="">Copy code</button></div><pre tabindex="0" aria-label="text code example"><code id="code-example-2" class="hljs language-text">knowledge-packs/retail-supply-chain/
+├── manifest.json
+├── ontology.ttl
+├── shapes.ttl
+└── rules.ttl
+
+models/
+├── metamodels/daf/7.0.0-beta.6/
+│   ├── daf.ttl
+│   ├── daf-shapes.ttl
+│   ├── daf-rules.ttl
+│   └── inventory.json
+└── instances/                 one folder per digital twin
+    ├── canaretail/
+    │   ├── twin.json
+    │   ├── model.ttl
+    │   ├── governed-overlay.ttl
+    │   └── views/
+    └── eurocom/
+        ├── twin.json            (+ crm-modernization-, inventory-modernization-twin.json)
+        ├── eurocom.ttl
+        ├── governed-overlay.ttl
+        └── views/
+</code></pre></div><p>The runtime separates metamodel, reusable <code>Knowledge</code>, shapes, rules, model, views,
+external/federation, and derived statements into named graphs. Pack ontologies are reusable source
+knowledge; a twin owns its model and views. Accepted enterprise facts come from Model plus
+governed overlays. External remains
+independently sourced; Evidence and Derived remain non-authoritative. Derived is rebuilt
+deterministically. See <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/effective-reads.md" target="_blank" rel="noopener noreferrer">effective reads</a>.</p>
+</section>
+<section class="docs-availability" aria-labelledby="scope-title"><h2 id="scope-title">Use cases &amp; current scope</h2><p>Follow the same sequence as the product: Plan, Simulate, Respond, Modernize and Improve. Simulation is presented here alongside the four business outcomes described in the Core guide.</p><p><strong>Available today</strong> means a supported implementation in the source reviewed on
+6 November 2026, with the prerequisites and limits below. It does not mean every
+customer journey is complete or production-qualified. <strong>Roadmap</strong> describes planned
+extensions and remaining acceptance work in the dated
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/roadmap-alignment.md" target="_blank" rel="noopener noreferrer">roadmap crosswalk</a>, not a delivery guarantee.</p>
+<p>The <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/business.md" target="_blank" rel="noopener noreferrer">business architecture</a> maps these outcomes to the
+47-capability workbook. The <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/data.md" target="_blank" rel="noopener noreferrer">data</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/application.md" target="_blank" rel="noopener noreferrer">application/component</a> and
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/technology.md" target="_blank" rel="noopener noreferrer">technology/deployment</a> views explain how they are supported.
+Use the <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">documentation index</a> for configuration and feature guides.</p>
+</section>
+<section id="turn-strategy-into-measurable-initiatives" aria-labelledby="turn-strategy-into-measurable-initiatives-title"><p class="eyebrow">01 / Plan</p><h2 id="turn-strategy-into-measurable-initiatives-title">Turn strategy into measurable initiatives</h2><p><strong>Business result:</strong> an evidence-based proposal that connects a goal to capability
+changes, an initiative and a measurement plan, so the owner can decide what to fund
+or change and later assess progress.</p>
+<p><strong>Available today:</strong> capability-gap assessment, connected strategy drafts, resumable
+workflow state, governed initiative proposals and KPI bindings. Supported forecast
+cases can compare alternatives before a decision; observations support outcome review
+as described in <a href="#detect-problems-and-guide-corrective-action">early warning and guided response</a>.</p>
+<p><strong>Roadmap:</strong> broader assisted planning, cross-session continuity and complete voice/UI
+journeys still need the November acceptance work. Scenario calibration and real customer
+outcomes remain separate gates. Neither accepting a plan nor simulating it delivers the
+initiative or proves its benefit. See the <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/roadmap-alignment.md#current-milestone-crosswalk" target="_blank" rel="noopener noreferrer">milestone crosswalk</a>.</p>
+<h3 id="uc-04-assess-a-capability-gap-and-plan-a-strategy">UC-04 — Assess a capability gap and plan a strategy</h3>
+<p><strong>Start:</strong> choose a goal or strategy draft and assess capability support across processes,
+people, data and systems. Review criteria, observed measurements and missing evidence;
+record attributed human judgments where needed. Prepare a connected goal, capability,
+KPI and initiative proposal with an explicit basis for estimates and assumptions.
+Core supplies workflow states, blockers, enabled actions and a resumable checkpoint.</p>
+<p><strong>Result:</strong> a revision-bound assessment and reviewable strategy proposal. A strategy
+bundle has one capability and one initiative; it is not an unrestricted portfolio
+planner. Planned support does not count as operational support. Preparing or accepting
+an initiative does not demonstrate delivery, increased maturity or realized benefit.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/capability-assessment.md" target="_blank" rel="noopener noreferrer">assessment</a>, <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/initiative-proposals.md" target="_blank" rel="noopener noreferrer">initiative proposals</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/capability_assessment_flow.rs" target="_blank" rel="noopener noreferrer">assessment tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/initiative_proposal_flow.rs" target="_blank" rel="noopener noreferrer">initiative tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-execution/src/lib.rs" target="_blank" rel="noopener noreferrer">workflow engine</a>.</p>
+</section>
+<section id="compare-forecast-scenarios" aria-labelledby="compare-forecast-scenarios-title"><p class="eyebrow">02 / Simulate</p><h2 id="compare-forecast-scenarios-title">Compare forecast scenarios</h2><p><strong>Start:</strong> supply a supported DAF 7.0.0 Beta 6 twin document and forecast case; inspect readiness,
+bindings and assumptions. Compare a counterfactual with alternatives using deterministic
+and seeded ensemble runs. Optional diagnostics cover supported sweeps, policy comparisons
+and initial-condition sensitivity.</p>
+<p><strong>Result:</strong> a stored non-authoritative experiment with model/input digests, seed, scenario
+results and financial/KPI summaries. Forecasts never update accepted facts. Readiness
+does not establish calibration; an arbitrary enterprise diagram is not automatically a
+simulation model. General Lyapunov estimation is explicitly unsupported.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/simulation.md" target="_blank" rel="noopener noreferrer">simulation contract and limits</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-dynamics/src/service.rs" target="_blank" rel="noopener noreferrer">simulation service</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-dynamics/tests/port_equivalence.rs" target="_blank" rel="noopener noreferrer">port equivalence tests</a>.</p>
+</section>
+<section id="detect-problems-and-guide-corrective-action" aria-labelledby="detect-problems-and-guide-corrective-action-title"><p class="eyebrow">03 / Respond</p><h2 id="detect-problems-and-guide-corrective-action-title">Detect problems and guide corrective action</h2><p><strong>Business result:</strong> early warning and guided response: give the responsible person
+evidence of a target breach and an investigation to support their response.</p>
+<p><strong>Available today:</strong> authenticated REST-push observations, KPI evaluation, durable
+finding episodes and notifications, optional Hermes investigation, and Desktop evidence
+navigation. Detection concerns observed conditions; it does not promise to predict an
+incident before it happens. Investigations are advisory, and any proposed model change
+still requires the existing human review and approval path. External-system write-back
+and automatic remediation are not supplied.</p>
+<p><strong>Roadmap:</strong> November work targets broader agent/notification journeys and their
+acceptance; January plans broader intake and connector coverage, with real-source pilot
+qualification later. Those milestones do not establish a fully autonomous response loop.
+See the <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/roadmap-alignment.md#current-milestone-crosswalk" target="_blank" rel="noopener noreferrer">milestone crosswalk</a>.</p>
+<h3 id="uc-06-track-outcomes-and-investigate-findings">UC-06 — Track outcomes and investigate findings</h3>
+<p><strong>Start:</strong> govern a versioned goal–capability–KPI binding with baseline, target and
+deadline. Reconcile eligible observations and evaluate progress. Core can persist KPI
+notifications and request an optional Hermes investigation; Desktop presents findings
+and can navigate back to their evidence.</p>
+<p><strong>Result:</strong> outcome evidence kept separate from initiative delivery and an advisory
+investigation record. Missing, stale, incompatible or conflicting observations may
+make an outcome not evaluable. Hermes absence does not prevent Core notifications;
+agent prose cannot approve or apply a change. Current episode and recovery refinements
+are committed implementation, not a newly qualified release.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/kpi-outcomes.md" target="_blank" rel="noopener noreferrer">KPI outcomes</a>, <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/agent-runs.md" target="_blank" rel="noopener noreferrer">agent runs</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/kpi_outcome_flow.rs" target="_blank" rel="noopener noreferrer">outcome tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/src/alarm/mod.rs" target="_blank" rel="noopener noreferrer">alarm implementation</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/alarm_flow.rs" target="_blank" rel="noopener noreferrer">alarm-flow tests</a>.</p>
+<h3 id="uc-07-publish-operational-measurements">UC-07 — Publish operational measurements</h3>
+<p><strong>Start:</strong> configure source authority and metric bindings. Submit an observation bundle
+directly or authenticate a structured CloudEvent on the dedicated southbound listener.
+Use the durable admission ID to follow mapping, intake and the original receipt;
+publish corrections with explicit revision and supersession information.</p>
+<p><strong>Result:</strong> source observations in External and evidence/receipts, without overwriting
+accepted Model or ModelOverlay values. HTTP 202 means admitted, not processed. Recovery
+can report an uncertain effect; a retry must not silently claim success.</p>
+<p>The southbound implementation supports REST push and decimal KPI mappings with one
+local writer per twin. Remote publishers need the documented TLS proxy boundary.
+MQTT, Kafka, RNS, REST pull, write-back and manual uncertainty resolution are not supplied.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/observations.md" target="_blank" rel="noopener noreferrer">observations</a>, <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/southbound-connectivity.md" target="_blank" rel="noopener noreferrer">southbound connectivity</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/observation_intake_flow.rs" target="_blank" rel="noopener noreferrer">intake tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/southbound_flow.rs" target="_blank" rel="noopener noreferrer">process recovery tests</a>.</p>
+</section>
+<section id="modernize-legacy-systems" aria-labelledby="modernize-legacy-systems-title"><p class="eyebrow">04 / Modernize</p><h2 id="modernize-legacy-systems-title">Modernize legacy systems</h2><p><strong>Business result:</strong> a reviewed modern design and implementation artifacts whose
+meaning can be traced to legacy sources and accepted enterprise knowledge.</p>
+<p><strong>Available today:</strong> supported artifact and COBOL extraction, candidate mapping,
+governed import, and generation of JSON Schema, OpenAPI, FastAPI and Node HTTP outputs.
+These support bounded modernization examples. Generated starter services do not establish
+behavioral equivalence, production deployment or a completed migration.</p>
+<p><strong>Roadmap:</strong> the December 2026 journey targets stronger COBOL extraction, DAF 7 mapping,
+industry alignment, behavior-aware generation, characterization replay and a Rust Axum
+backend. Broader delivery and customer-pilot acceptance remain separate March 2027 work.
+See the <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/roadmap-alignment.md#december-modernization-actual-issue-sequence" target="_blank" rel="noopener noreferrer">modernization sequence</a>.</p>
+<h3 id="uc-08-import-evidence-and-produce-implementation-artifacts">UC-08 — Import evidence and produce implementation artifacts</h3>
+<p><strong>Start:</strong> ingest a supported source artifact, retain provenance, extract bounded
+assertions and validate candidate mappings against the metamodel. Review the exact
+import plan before acceptance. Modernization projects can project accepted semantics
+to JSON Schema, OpenAPI, FastAPI and Node HTTP outputs; named graphs can be exported as Turtle/JSON.</p>
+<p><strong>Result:</strong> traceable candidates, governed imports or generated artifacts with explicit
+source authority. Extraction is not acceptance; generated output is not proof of a
+deployed service. Supported adapters are concrete implementations, not universal
+Office, UML, OWL or arbitrary repository import.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/artifact-ingestion.md" target="_blank" rel="noopener noreferrer">artifact ingestion</a>, <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/importer-boundary.md" target="_blank" rel="noopener noreferrer">import boundary</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/modernization-framework.md" target="_blank" rel="noopener noreferrer">modernization framework</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-generate/src/lib.rs" target="_blank" rel="noopener noreferrer">generation implementation</a>.</p>
+</section>
+<section id="improve-business-processes" aria-labelledby="improve-business-processes-title"><p class="eyebrow">05 / Improve</p><h2 id="improve-business-processes-title">Improve business processes</h2><p><strong>Business result:</strong> evidence a process owner can use to identify delays and deviations,
+prioritize improvements and define what to measure after changing the way work is done.</p>
+<p><strong>Available today:</strong> bounded event-log intake, variants and performance analytics,
+process discovery, and comparison with supported authored BPMN. The persisted example
+retains source evidence and reloads designed/discovered processes before export. These
+findings support an improvement decision; they do not redesign or execute the business
+process automatically, or prove that a proposed change will reduce cost or delay.</p>
+<p><strong>Roadmap:</strong> February 2027 focuses on broader process journeys and customer-evidence
+qualification. Current libraries and views are foundations for that work, not evidence
+that the complete journey has already passed acceptance. See the
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture/roadmap-alignment.md#current-milestone-crosswalk" target="_blank" rel="noopener noreferrer">milestone crosswalk</a>.</p>
+<h3 id="uc-09-compare-observed-processes-with-authored-bpmn">UC-09 — Compare observed processes with authored BPMN</h3>
+<p><strong>Start:</strong> ingest bounded XES/CSV event data, compute process analytics, discover a
+candidate process and compare it with supported authored BPMN. Inspect and export
+authored and discovered models with their provenance and separate diagram geometry.</p>
+<p><strong>Result:</strong> process/conformance evidence, not an automatically accepted operating model.
+The persisted demo separates authored External content from Evidence candidates and
+reloads them before export.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/demos/process-intelligence/canaretail-store-delivery/README.md" target="_blank" rel="noopener noreferrer">persisted walkthrough</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-process-mining/tests/conformance.rs" target="_blank" rel="noopener noreferrer">conformance tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-bpmn-rdf/src/lib.rs" target="_blank" rel="noopener noreferrer">BPMN persistence</a>.</p>
+</section>
+<section id="decision-support" aria-labelledby="support-title"><h2 id="support-title">Shared decision support &amp; controls</h2><h3 id="uc-01-explore-the-enterprise-and-its-dependencies">UC-01 — Explore the enterprise and its dependencies</h3>
+<p><strong>Start:</strong> select a configured twin and resolve an element by name or exact identity.
+Inspect typed properties, incoming/outgoing relationships and a bounded neighborhood;
+open a diagram, find a path, or follow a digital thread. Desktop provides Overview,
+catalogs, diagrams and Impact navigation; HTTP, MCP and CLI expose focused reads.</p>
+<p><strong>Result:</strong> labeled resources and paths with exact identities, direction, graph origin
+and revision. Incoming impact indicates dependency exposure; it is not a causal
+prediction or a failure probability. Truncation and missing information remain visible.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-query/src/lib.rs" target="_blank" rel="noopener noreferrer">query implementation</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-query/tests/authority.rs" target="_blank" rel="noopener noreferrer">authority tests</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-query/tests/enterprise_query.rs" target="_blank" rel="noopener noreferrer">enterprise-query tests</a>.</p>
+<h3 id="uc-02-check-the-quality-of-the-model">UC-02 — Check the quality of the model</h3>
+<p><strong>Start:</strong> run validation against the active metamodel and configured knowledge packs.
+Review blocking violations and advisory findings by resource, property and rule; prepare
+corrections through governed authoring where accepted elements change.</p>
+<p><strong>Result:</strong> a validation report tied to the inspected model. Conformance means the
+checked constraints passed, not that the enterprise is complete or commercially sound.
+Unsupported or partially bound rules must not be described as executed checks.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/semantic-model.md" target="_blank" rel="noopener noreferrer">semantic model</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-validation/tests/daf_beta_6.rs" target="_blank" rel="noopener noreferrer">DAF 7.0.0 Beta 6 validation tests</a>.</p>
+<h3 id="uc-03-author-and-approve-a-model-change">UC-03 — Author and approve a model change</h3>
+<p><strong>Start:</strong> create an element or connection draft, edit an accepted element, or prepare
+a deletion. Core resolves legal types, properties and relationship endpoints. Inspect
+the exact diff and current validation, obtain explicit human approval, apply, then
+inspect the mutation receipt and read back accepted state. Related proposals can be
+reviewed as one bounded batch.</p>
+<p><strong>Result:</strong> an accepted overlay change with an audit trail. Drafting and approval alone
+do not change accepted facts. Stale or altered plans cannot reuse approval. Deletion
+and restoration follow their supported surfaces; MCP has no raw RDF writes or undo.</p>
+<p><strong>Evidence:</strong> <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/design/governed-approval-apply.md" target="_blank" rel="noopener noreferrer">governance lifecycle</a>,
+<a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/crates/dafrion-server/tests/governed_change_flow.rs" target="_blank" rel="noopener noreferrer">change-flow tests</a>.</p>
+</section>
+<section id="common-prerequisites-and-limits" aria-labelledby="limits-title"><h2 id="limits-title">Common prerequisites &amp; limits</h2><p>Configure the correct twin, metamodel/packs, state directory and client contract first.
+Use accepted facts for ordinary questions; explicitly request analytical, federated or
+evidence profiles when needed. A connector, provider or tool must actually be configured
+and advertised before a workflow can use it. HTTP, MCP, CLI and Desktop expose overlapping,
+not identical, operations.</p>
+<p>Desktop conversation and voice depend on configured runtimes/providers. The application
+supports assisted work and bounded workflows; it does not promise autonomous enterprise
+execution, universal ontology compatibility, distributed consensus or production-scale
+performance. The test references above are inspectable specifications; this documentation
+refresh did not execute them or verify a live twin, hardware or paid provider.</p>
+</section>
+<p class="docs-endnote">Adapted from the <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/use-cases.md" target="_blank" rel="noopener noreferrer">Dafrion use-case guide</a> and <a href="https://github.com/FreeTAKTeam/Dafrion/blob/main/README.md" target="_blank" rel="noopener noreferrer">Core README</a>. The examples above are documentation, not commands run by this website.</p>
+</article></div><p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p></main>
+<footer class="wrap footer"><a class="brand footer-brand" href="../"><img src="../assets/dafrion-mark.png" width="32" height="32" alt=""><span>dafrion.</span></a><span>© 2026 Dafrion Technologies Inc.</span><a href="../team/">Meet the team</a><a href="../">Back to Dafrion ↗</a><a href="#main">Back to top ↑</a></footer>
+</body></html>
