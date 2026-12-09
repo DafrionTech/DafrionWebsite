@@ -1,145 +1,18 @@
 {
-  "updated": "2026-11-11",
-  "core_revision": "fe541e03d32116a700eda3425ebcc862eec0881c",
-  "desktop_revision": "5942491b8733bb0a5d2cb34a99852cf679c1302f",
-  "product_sources": [
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/README.md",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/use-cases.md",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/architecture.md",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/docs/simulation.md",
-    "https://github.com/FreeTAKTeam/DigitalArchitectureFramework/blob/master/packs/telecom/pack.json",
-    "https://github.com/FreeTAKTeam/DigitalArchitectureFramework/blob/master/packs/telecom/MAPPING.md",
-    "https://github.com/FreeTAKTeam/DigitalArchitectureFramework/blob/master/packs/registry.json",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/models/instances/eurocom/README.md",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/demos/flagship/eurocom-transmitter-service-restoration/README.md",
-    "https://github.com/FreeTAKTeam/Dafrion/blob/main/models/instances/eurocom/CANADA-SIMULATION.md"
-  ],
-  "desktop_sources": [
-    "README.md",
-    "docs/dafrion/strategy-galaxy.md",
-    "packages/desktop/apps/electron/src/renderer/dafrion-atmosphere.css",
-    "packages/desktop/apps/electron/src/renderer/pets/registry.ts"
+  "updated": "2026-12-09",
+  "scope": "Public-facing product update. Release maturity and integration boundaries are stated in the pages; private source text is not included.",
+  "public_sources": [
+    "https://github.com/DafrionTech/DigitalRust",
+    "https://github.com/DafrionTech/DigitalRust/blob/main/docs/adr/README.md",
+    "https://github.com/DafrionTech/DigitalRust/blob/main/docs/adr/ADR-004-digital-thread.md",
+    "https://github.com/DafrionTech/DigitalRust/blob/main/docs/certification/ADR-004-standards-evidence.md",
+    "https://github.com/DafrionTech/DigitalArchitectureFramework",
+    "https://github.com/DafrionTech/DigitalArchitectureFramework/releases/tag/7.0.0-beta.10"
   ],
   "assets": {
-    "pet": "Dafrion Desktop bundled default dafrion-painted-v2/spritesheet.webp, unchanged",
-    "mark": "DafrionLogo_small2_white.png, unchanged",
-    "team_portrait": {
-      "source": "User-provided Confident Portrait with Red Paisley Scarf (1).png",
-      "file": "dist/assets/team-portrait.png",
-      "sha256": "c08cb3204cbb6ab80595bb29024b84ef29ae96d265f4e3c727c4c9a2c3f694c0",
-      "treatment": "Original uploaded image, unchanged; displayed at its original aspect ratio."
-    }
+    "studio_icon": "Dafrion Studio 512px application icon, supplied by the project",
+    "digitalrust_logo": "Official DigitalRust logo from its public repository",
+    "team_portrait": "Previously user-provided founder portrait, unchanged"
   },
-  "palette": {
-    "background": "#071019",
-    "surface": "#081621",
-    "panel": "#0c1f2f",
-    "raised": "#12263a",
-    "accent": "#67e8f9"
-  },
-  "videos": [
-    {
-      "id": "nrV_LcdGjtE",
-      "title": "The Architecture of a Living Enterprise Twin | Dafrion",
-      "author": "Dafrion",
-      "url": "https://youtu.be/nrV_LcdGjtE"
-    },
-    {
-      "id": "W35hA0OCxjQ",
-      "title": "Inside Dafrion: The Architecture of the Enterprise Twin",
-      "author": "Dafrion",
-      "url": "https://youtu.be/W35hA0OCxjQ"
-    },
-    {
-      "id": "AcUsW18MJ6I",
-      "title": "Dafrion — When an Enterprise Starts Thinking",
-      "author": "Dafrion",
-      "url": "https://youtu.be/AcUsW18MJ6I"
-    },
-    {
-      "id": "ZfJRLGx75fY",
-      "title": "The Plan Is Not the Outcome | Dafrion — Simulating the Future of Business",
-      "author": "Dafrion",
-      "url": "https://youtu.be/ZfJRLGx75fY"
-    },
-    {
-      "id": "lv8hxHHv7YA",
-      "title": "Dafrion: Strategic Planning Demo",
-      "author": "Dafrion",
-      "url": "https://youtu.be/lv8hxHHv7YA"
-    },
-    {
-      "id": "ftDji7JwU0o",
-      "title": "What Gartner Says About Digital Twins of an Organization | Dafrion",
-      "author": "Dafrion",
-      "url": "https://youtu.be/ftDji7JwU0o"
-    },
-    {
-      "id": "6d-kkNtcl9U",
-      "title": "Can You See What’s Holding Your Business Back? Meet Dafrion",
-      "author": "Dafrion",
-      "url": "https://youtu.be/6d-kkNtcl9U"
-    },
-    {
-      "id": "nfuoyM1WvVo",
-      "title": "Dafrion — the AI-powered Digital Twin of the Enterprise.",
-      "author": "Dafrion",
-      "url": "https://youtu.be/nfuoyM1WvVo"
-    },
-    {
-      "id": "OR5R3e0oEE8",
-      "title": "From Legacy Code to a Modern Application Using a Digital Twin | Dafrion",
-      "author": "Dafrion",
-      "url": "https://youtu.be/OR5R3e0oEE8"
-    }
-  ],
-  "video_verification": "Titles and channel verified through noembed YouTube oEmbed metadata. Video bodies/transcripts were not accessible; no individual content summaries are claimed.",
-  "scope": "Marketing copy follows documented current product capabilities; reference examples are not customer deployments. No financial or investor material included.",
-  "video_placement": {
-    "nfuoyM1WvVo": "Introduction",
-    "6d-kkNtcl9U": "Business outcomes overview",
-    "lv8hxHHv7YA": "Strategic planning",
-    "AcUsW18MJ6I": "Guided response and enterprise intelligence",
-    "ZfJRLGx75fY": "Second use case, Simulate",
-    "ftDji7JwU0o": "Featured full-width video below the Platform introduction, before the platform architecture. Identified as Dafrion’s video about Gartner’s DTO perspective; no Gartner endorsement or affiliation is claimed.",
-    "nrV_LcdGjtE": "Platform architecture overview",
-    "W35hA0OCxjQ": "Platform components and responsibilities",
-    "OR5R3e0oEE8": "Fourth use case, Modernize; same contextual video card style as the other use cases"
-  },
-  "use_case_order": [
-    "Plan",
-    "Simulate",
-    "Respond",
-    "Modernize",
-    "Improve"
-  ],
-  "simulation_scope": "Supported system-dynamics forecast cases, baseline/alternative comparison, seeded ensembles, parameter sweeps and supported initial-condition sensitivity, KPI and NPV/payback summaries, traceable non-authoritative experiment records. No automatic calibration or guaranteed prediction is claimed.",
-  "industry_packs": {
-    "Telecom": "Published DAF Telecom pack 1.0.0 manifest and mapping verified on master. No claim of automatic twin creation, runtime integration or certification.",
-    "Insurance": "Available internal pack, as confirmed by the user on 2026-11-11. Coverage examples describe industry focus; public release and standards integration are not claimed.",
-    "Banking": "Available internal pack, as confirmed by the user on 2026-11-11. Coverage examples describe industry focus; public release and standards integration are not claimed."
-  },
-  "eurocom_case": "Reference twin: transmitter service restoration and Canada market-entry decision experiment. Synthetic event evidence and uncalibrated simulation inputs are labeled. No customer deployment, measured business benefit, recommendation or calibrated forecast is claimed.",
-  "team_page": {
-    "path": "/team/",
-    "Giu Platania": "Identity and portrait association explicitly supplied by the user. Founder and product development responsibility from the earlier Dafrion Technologies Inc conversation; bio derives from that role and established Dafrion product work. No unsupported employers, qualifications or years of experience added.",
-    "Stephane": "First name supplied by user; portrait placeholder requested. No surname or role invented.",
-    "Pierre": "First name supplied by user; portrait placeholder requested. No surname or role invented."
-  },
-  "documentation_page": {
-    "path": "/docs/",
-    "source_snapshot": "docs-source.json",
-    "scope": "Current GitHub use-case guide and Core README, rendered as HTML. Business outcomes follow Plan, Simulate, Respond, Modernize, Improve; the documented UC-05 simulation case is promoted from shared decision support. Start Core and authoritative-data examples are preserved, syntax-highlighted and copyable. Commands are displayed, not executed."
-  },
-  "section_order": [
-    "Hero",
-    "Platform",
-    "Use cases",
-    "Simulation",
-    "Digital thread",
-    "Industry packs",
-    "EuroCom",
-    "Explore"
-  ],
-  "process_improvement_video": "Non-interactive coming-soon placeholder requested by user; no video URL supplied or invented."
+  "contact": "The contact recipient and sender are server-side Cloudflare Worker secrets, not public content."
 }
